@@ -176,8 +176,8 @@ const instalaciones: InstalacionSlide[] = [
   .carrusel-section {
     padding: var(--spacing-2xl) var(--spacing-lg);
     background:
-      radial-gradient(700px 360px at 90% 10%, rgba(86, 177, 227, 0.12), transparent),
-      radial-gradient(600px 320px at 10% 90%, rgba(207, 169, 75, 0.08), transparent),
+      radial-gradient(700px 360px at 90% 10%, rgba(86, 177, 227, 0.16), transparent),
+      radial-gradient(600px 320px at 10% 90%, rgba(207, 169, 75, 0.14), transparent),
       var(--color-white);
   }
 
@@ -320,16 +320,16 @@ const instalaciones: InstalacionSlide[] = [
     top: 50%;
     transform: translateY(-50%);
     z-index: 3;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(8px);
-    color: var(--color-primary);
-    border: none;
+    color: var(--color-royal);
+    border: 2px solid rgba(207, 169, 75, 0.3);
     border-radius: 50%;
     width: 48px;
     height: 48px;
     font-size: 1.25rem;
     cursor: pointer;
-    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     display: flex;
     align-items: center;
     justify-content: center;

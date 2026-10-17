@@ -6,7 +6,7 @@
   <div class="hero-content">
     <div class="hero-text">
       <div class="hero-badge">
-        <img src="/assets/favicon.webp" alt="" class="hero-badge-logo" width="26" height="26" aria-hidden="true" />
+        <img src="/assets/favicon.webp" alt="" class="hero-badge-logo" width="28" height="28" aria-hidden="true" />
         <span>Piscina temperada y hostal en el sur de Quito</span>
       </div>
 
@@ -62,7 +62,7 @@
       <div class="hero-image-wrapper">
         <div class="image-frame">
           <img
-            src="/assets/images/piscina.webp"
+            src="/assets/images/reyprincipal.webp"
             alt="Piscina temperada techada en Rey de Francia, Chillogallo, Quito"
             width="900"
             height="1600"
@@ -91,12 +91,12 @@
 <style>
   .hero {
     position: relative;
-    min-height: min(100svh, 880px);
+    min-height: min(100svh, 980px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(1.5rem, 4vh, 3rem) 0 clamp(2.5rem, 6vh, 4rem);
+    padding: clamp(2rem, 5vh, 4rem) 0 clamp(3rem, 7vh, 5rem);
     overflow: hidden;
     background: var(--color-ivory);
   }
@@ -105,9 +105,10 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(900px 600px at 85% 8%, rgba(86, 177, 227, 0.22), transparent),
-      radial-gradient(700px 500px at 0% 70%, rgba(26, 62, 122, 0.12), transparent),
-      linear-gradient(160deg, #F5F2E8 0%, #EEF4FA 55%, #F5F2E8 100%);
+      radial-gradient(900px 600px at 85% 8%, rgba(86, 177, 227, 0.3), transparent),
+      radial-gradient(700px 500px at 0% 70%, rgba(26, 62, 122, 0.16), transparent),
+      radial-gradient(500px 400px at 50% 100%, rgba(207, 169, 75, 0.12), transparent),
+      linear-gradient(160deg, #F5F2E8 0%, #E8F2FA 55%, #F5F2E8 100%);
     z-index: 0;
   }
 
@@ -121,7 +122,7 @@
   .hero-decoration-1 {
     width: 320px;
     height: 320px;
-    background: radial-gradient(circle, rgba(207, 169, 75, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(207, 169, 75, 0.22) 0%, transparent 70%);
     top: -80px;
     right: 8%;
     animation: float-bubble 9s ease-in-out infinite;
@@ -130,7 +131,7 @@
   .hero-decoration-2 {
     width: 240px;
     height: 240px;
-    background: radial-gradient(circle, rgba(86, 177, 227, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(86, 177, 227, 0.28) 0%, transparent 70%);
     bottom: 80px;
     left: 3%;
     animation: float-bubble 11s ease-in-out infinite reverse;
@@ -142,12 +143,12 @@
   }
 
   .hero-content {
-    max-width: 1280px;
+    max-width: 1360px;
     margin: 0 auto;
-    padding: clamp(1rem, 3vh, 2.5rem) clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1.25rem, 3.5vh, 3rem) clamp(1.25rem, 3.5vw, 3rem);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(1.5rem, 3vw, 3rem);
+    gap: clamp(2rem, 4vw, 4rem);
     align-items: center;
     position: relative;
     z-index: 1;
@@ -157,24 +158,26 @@
   .hero-text {
     display: flex;
     flex-direction: column;
-    gap: clamp(1rem, 2.5vh, 2rem);
+    gap: clamp(1.25rem, 3vh, 2.5rem);
   }
 
   .hero-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.7rem;
     background: rgba(26, 62, 122, 0.08);
     color: var(--color-royal);
-    padding: 0.45rem 1rem 0.45rem 0.75rem;
+    padding: 0.7rem 1.5rem 0.7rem 1.1rem;
     border-radius: 999px;
-    font-size: 0.86rem;
+    font-size: 1.12rem;
     font-weight: 600;
     border: 1px solid rgba(207, 169, 75, 0.35);
     width: fit-content;
   }
 
   .hero-badge-logo {
+    width: 32px;
+    height: 32px;
     object-fit: contain;
     filter:
       drop-shadow(0 2px 6px rgba(207, 169, 75, 0.35))
@@ -182,9 +185,9 @@
   }
 
   .hero-title {
-    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
     color: var(--color-deep);
-    line-height: 1.15;
+    line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -197,10 +200,10 @@
   }
 
   .hero-subtitle {
-    font-size: 1.08rem;
+    font-size: 1.4rem;
     color: var(--color-stone-600);
-    line-height: 1.75;
-    max-width: 550px;
+    line-height: 1.8;
+    max-width: 700px;
   }
 
   .hero-subtitle strong {
@@ -243,7 +246,7 @@
   }
 
   .stat-number {
-    font-size: 1.75rem;
+    font-size: 2.5rem;
     color: var(--color-royal);
     font-weight: 700;
     font-family: var(--font-serif);
@@ -253,10 +256,10 @@
   }
 
   .stat-label {
-    font-size: 0.82rem;
+    font-size: 1.1rem;
     color: var(--color-stone-500);
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   .hero-ctas {
@@ -267,22 +270,22 @@
   }
 
   .btn {
-    padding: 0.95rem 1.75rem;
+    padding: 1.3rem 2.4rem;
     border-radius: var(--radius-lg);
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: 1.25rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     transition: transform var(--transition-standard), box-shadow var(--transition-standard), background-color var(--transition-standard), color var(--transition-standard), border-color var(--transition-standard);
     text-align: center;
     cursor: pointer;
     text-decoration: none;
   }
 
-  .btn-lg { padding: 1.05rem 2rem; font-size: 1.02rem; }
-  .btn i { font-size: 1.15rem; }
+  .btn-lg { padding: 1.4rem 2.6rem; font-size: 1.3rem; }
+  .btn i { font-size: 1.4rem; }
 
   .btn-secondary {
     background: var(--color-white);
@@ -302,8 +305,8 @@
   .hero-trust {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-    font-size: 0.86rem;
+    gap: 1rem 1.6rem;
+    font-size: 1.1rem;
     color: var(--color-stone-600);
     line-height: 1.5;
   }
@@ -311,10 +314,10 @@
   .hero-trust span {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
 
-  .hero-trust i { color: var(--color-gold); font-size: 0.95rem; }
+  .hero-trust i { color: var(--color-gold); font-size: 1.1rem; }
 
   .hero-visual {
     display: flex;
@@ -330,7 +333,7 @@
 
   .image-frame {
     width: 100%;
-    height: clamp(340px, 62vh, 620px);
+    height: clamp(380px, 68vh, 700px);
     border-radius: var(--radius-2xl);
     overflow: hidden;
     border: 3px solid rgba(255, 255, 255, 0.85);
@@ -376,15 +379,15 @@
 
   .hero-floating-card strong {
     display: block;
-    font-size: 0.88rem;
+    font-size: 1.1rem;
     color: var(--color-deep);
     font-weight: 700;
   }
 
   .hero-floating-card span {
-    font-size: 0.76rem;
+    font-size: 0.95rem;
     color: var(--color-stone-500);
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   .scroll-indicator {

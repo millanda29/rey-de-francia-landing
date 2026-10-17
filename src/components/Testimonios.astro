@@ -116,8 +116,8 @@ const testimonials: Testimonial[] = [
   .testimonios {
     padding: var(--spacing-2xl) 0;
     background:
-      radial-gradient(860px 320px at 8% 12%, rgba(86, 177, 227, 0.12), transparent),
-      radial-gradient(760px 300px at 92% 88%, rgba(207, 169, 75, 0.1), transparent),
+      radial-gradient(860px 320px at 8% 12%, rgba(86, 177, 227, 0.18), transparent),
+      radial-gradient(760px 300px at 92% 88%, rgba(207, 169, 75, 0.16), transparent),
       var(--color-bg);
   }
 
@@ -153,13 +153,16 @@ const testimonials: Testimonial[] = [
     padding: var(--spacing-xl);
     border-radius: var(--radius-xl);
     border-left: 4px solid var(--color-gold);
+    border-top: 3px solid rgba(86, 177, 227, 0.25);
     transition: all 0.3s ease;
     grid-column: span 4;
+    box-shadow: 0 4px 16px rgba(11, 29, 58, 0.06);
   }
 
   .testimonial-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(31, 41, 55, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(26, 62, 122, 0.14);
+    border-top-color: var(--color-pool);
   }
 
   .rating {
@@ -231,8 +234,9 @@ const testimonials: Testimonial[] = [
   }
 
   .role {
-    color: var(--color-text-light);
+    color: var(--color-gold-dark);
     font-size: 0.9rem;
+    font-weight: 600;
     margin: 4px 0 0 0;
   }
 
