@@ -1,3 +1,14 @@
+---
+import { SITE, buildWhatsAppUrl } from "../data/site";
+import { getTranslations, type Locale } from "../i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
+---
 <section class="hero">
   <div class="hero-bg-gradient"></div>
   <div class="hero-decoration hero-decoration-1"></div>
@@ -7,54 +18,54 @@
     <div class="hero-text">
       <div class="hero-badge">
         <img src="/assets/favicon.webp" alt="" class="hero-badge-logo" width="28" height="28" aria-hidden="true" />
-        <span>Piscina temperada y hostal en el sur de Quito</span>
+        <span>{t.hero.badge}</span>
       </div>
 
       <h1 class="hero-title">
-        Tu escape ideal de relajación empieza en <span class="title-highlight">Rey de Francia</span>
+        {t.hero.titleBefore} <span class="title-highlight">{t.hero.titleHighlight}</span>
       </h1>
 
       <p class="hero-subtitle">
-        Ven y disfruta en familia o en pareja de un día inolvidable de descanso. Relájate en nuestra piscina temperada a <strong>28°C - 32°C todo el año</strong>, sauna finlandés, turco de eucalipto, hidromasaje y habitaciones confortables en Chillogallo.
+        {t.hero.subtitleBefore} <strong>{t.hero.subtitleStrong}</strong>{t.hero.subtitleAfter}
       </p>
 
       <div class="hero-stats">
         <div class="stat">
-          <span class="stat-number">28°–32°C</span>
-          <span class="stat-label">Piscina temperada todo el año</span>
+          <span class="stat-number">{t.hero.stats.tempValue}</span>
+          <span class="stat-label">{t.hero.stats.tempLabel}</span>
         </div>
         <div class="stat">
-          <span class="stat-number">9</span>
-          <span class="stat-label">Servicios de relajación</span>
+          <span class="stat-number">{t.hero.stats.servicesValue}</span>
+          <span class="stat-label">{t.hero.stats.servicesLabel}</span>
         </div>
         <div class="stat">
-          <a class="stat-link" href="https://maps.app.goo.gl/z8J8EPYUiVJvBUS26" target="_blank" rel="noopener noreferrer" aria-label="Ver reseñas de 5 estrellas en Google Maps">
-            <span class="stat-number">5/5 <i class="bi bi-star-fill text-gold"></i></span>
-            <span class="stat-label">Valoración en Google</span>
+          <a class="stat-link" href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={t.hero.stats.ratingAria}>
+            <span class="stat-number">{t.hero.stats.ratingValue} <i class="bi bi-star-fill text-gold"></i></span>
+            <span class="stat-label">{t.hero.stats.ratingLabel}</span>
           </a>
         </div>
       </div>
 
       <div class="hero-ctas">
         <a
-          href={`https://wa.me/593992577409?text=${encodeURIComponent("¡Hola! Vi su página web y me gustaría recibir información sobre disponibilidad y horarios para visitar Manantial Rey de Francia. ¡Muchas gracias!")}`}
+          href={buildWhatsAppUrl(t.hero.waMessage)}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-whatsapp btn-lg"
         >
           <i class="bi bi-whatsapp"></i>
-          <span>Reserva por WhatsApp</span>
+          <span>{t.hero.ctaPrimary}</span>
         </a>
         <a href="#instalaciones" class="btn btn-secondary">
           <i class="bi bi-images"></i>
-          <span>Ver instalaciones</span>
+          <span>{t.hero.ctaSecondary}</span>
         </a>
       </div>
 
       <p class="hero-trust">
-        <span><i class="bi bi-heart-fill text-gold"></i> Planes para parejas y familias</span>
-        <span><i class="bi bi-shield-check"></i> Higiene y agua limpia garantizada</span>
-        <span><i class="bi bi-calendar-week"></i> Jueves a domingo</span>
+        <span><i class="bi bi-heart-fill text-gold"></i> {t.hero.trust.couples}</span>
+        <span><i class="bi bi-shield-check"></i> {t.hero.trust.hygiene}</span>
+        <span><i class="bi bi-calendar-week"></i> {t.hero.trust.days}</span>
       </p>
     </div>
 
@@ -63,7 +74,7 @@
         <div class="image-frame">
           <img
             src="/assets/images/reyprincipal.webp"
-            alt="Piscina temperada techada en Rey de Francia, Chillogallo, Quito"
+            alt={t.hero.imageAlt}
             width="900"
             height="1600"
             fetchpriority="high"
@@ -74,16 +85,16 @@
         <div class="hero-floating-card">
           <i class="bi bi-whatsapp"></i>
           <div>
-            <strong>Respuesta inmediata</strong>
-            <span>Consulta disponibilidad hoy</span>
+            <strong>{t.hero.floatingTitle}</strong>
+            <span>{t.hero.floatingSubtitle}</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <a href="#servicios" class="scroll-indicator" aria-label="Explorar servicios">
-    <span>Descubre todos nuestros servicios</span>
+  <a href="#servicios" class="scroll-indicator" aria-label={t.hero.scrollAria}>
+    <span>{t.hero.scrollLabel}</span>
     <i class="bi bi-chevron-down"></i>
   </a>
 </section>

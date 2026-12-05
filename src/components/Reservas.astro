@@ -1,14 +1,23 @@
 ---
-import Icono from "./Icono.astro";
+import { SITE, buildWhatsAppUrl } from "../data/site";
+import { getTranslations, type Locale } from "../i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
+const r = t.reservas;
 ---
 
 <section id="reservas" class="reservas">
   <div class="container">
     <!-- Section header -->
     <div class="section-header">
-      <span class="section-kicker">Reserva en minutos</span>
-      <h2>Agenda fácil y confirma rápido</h2>
-      <p>Completa el formulario o escríbenos directo por WhatsApp. Te respondemos con disponibilidad y confirmación en el menor tiempo posible.</p>
+      <span class="section-kicker">{r.kicker}</span>
+      <h2>{r.title}</h2>
+      <p>{r.subtitle}</p>
     </div>
 
     <div class="reservas-grid">
@@ -16,50 +25,50 @@ import Icono from "./Icono.astro";
       <div class="contact-cards">
         <!-- Hero WhatsApp CTA Card -->
         <a
-          href={`https://wa.me/593992577409?text=${encodeURIComponent("¡Hola! Estoy interesado/a en visitar Manantial Rey de Francia y quisiera consultar disponibilidad para reservar. ¿Me podrían ayudar con la información? ¡Muchas gracias!")}`}
+          href={buildWhatsAppUrl(r.waDirectMessage)}
           target="_blank"
           rel="noopener noreferrer"
           class="card-whatsapp"
-          aria-label="Reservar por WhatsApp"
+          aria-label={r.waCardAria}
         >
           <div class="card-whatsapp-icon">
             <i class="bi bi-whatsapp"></i>
           </div>
           <div class="card-whatsapp-body">
-            <h3>Reserva por WhatsApp</h3>
-            <p>Respuesta inmediata. Asesoría personalizada en minutos.</p>
+            <h3>{r.waCardTitle}</h3>
+            <p>{r.waCardSubtitle}</p>
             <span class="card-whatsapp-cta">
               <i class="bi bi-send-fill"></i>
-              Enviar mensaje
+              {r.waCardCta}
             </span>
           </div>
-          <div class="card-whatsapp-number">+593 99 257 7409</div>
+          <div class="card-whatsapp-number">{SITE.mobileIntlDisplay}</div>
         </a>
 
         <!-- Phone & Location cards -->
         <div class="contact-secondary">
-          <a href="tel:+593223035551" class="card-secondary">
+          <a href={SITE.landlineTel} class="card-secondary">
             <div class="card-icon">
               <i class="bi bi-telephone-fill"></i>
             </div>
             <div class="card-body">
-              <span class="card-label">Línea fija</span>
-              <span class="card-value">(02) 303 5551</span>
+              <span class="card-label">{r.landlineLabel}</span>
+              <span class="card-value">{SITE.landlineDisplay}</span>
             </div>
           </a>
 
-          <a href="tel:+593992577409" class="card-secondary">
+          <a href={SITE.mobileTel} class="card-secondary">
             <div class="card-icon">
               <i class="bi bi-phone-fill"></i>
             </div>
             <div class="card-body">
-              <span class="card-label">Móvil</span>
-              <span class="card-value">0992 577 409</span>
+              <span class="card-label">{r.mobileLabel}</span>
+              <span class="card-value">{SITE.mobileDisplay}</span>
             </div>
           </a>
 
           <a
-            href="https://maps.app.goo.gl/z8J8EPYUiVJvBUS26"
+            href={SITE.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="card-secondary"
@@ -68,17 +77,17 @@ import Icono from "./Icono.astro";
               <i class="bi bi-geo-alt-fill"></i>
             </div>
             <div class="card-body">
-              <span class="card-label">Ubicación</span>
-              <span class="card-value">Chillogallo, Quito</span>
+              <span class="card-label">{r.locationLabel}</span>
+              <span class="card-value">{SITE.shortAddress}</span>
             </div>
           </a>
         </div>
 
         <!-- Trust badges -->
         <div class="trust-badges">
-          <span class="badge"><i class="bi bi-shield-check"></i> Higiene garantizada</span>
-          <span class="badge"><i class="bi bi-people-fill"></i> Atención familiar</span>
-          <span class="badge"><i class="bi bi-calendar-check-fill"></i> Jueves a domingo</span>
+          <span class="badge"><i class="bi bi-shield-check"></i> {r.trustBadges[0]}</span>
+          <span class="badge"><i class="bi bi-people-fill"></i> {r.trustBadges[1]}</span>
+          <span class="badge"><i class="bi bi-calendar-check-fill"></i> {r.trustBadges[2]}</span>
         </div>
       </div>
 
@@ -90,19 +99,19 @@ import Icono from "./Icono.astro";
               <i class="bi bi-calendar-plus-fill"></i>
             </div>
             <div>
-              <h3>Solicitud de reserva</h3>
-              <p>Llena tus datos y te contactamos con la confirmación.</p>
+              <h3>{r.formTitle}</h3>
+              <p>{r.formSubtitle}</p>
             </div>
           </div>
 
-          <form id="reserva-form" class="form" novalidate>
+          <form id="reserva-form" class="form" data-wa={SITE.whatsappNumber} data-i18n={JSON.stringify(r.script)} novalidate>
             <div id="form-error-summary" class="form-error-summary" role="alert" hidden></div>
             <!-- Row: Nombre + Teléfono -->
             <div class="form-row">
               <div class="form-group has-icon">
                 <label for="nombre">
                   <i class="bi bi-person-fill"></i>
-                  Nombre completo
+                  {r.fields.nameLabel}
                 </label>
                 <input
                   type="text"
@@ -110,7 +119,7 @@ import Icono from "./Icono.astro";
                   name="nombre"
                   required
                   minlength="3"
-                  placeholder="Ej: Andrea Pérez"
+                  placeholder={r.fields.namePlaceholder}
                   autocomplete="name"
                   aria-describedby="err-nombre"
                 />
@@ -119,7 +128,7 @@ import Icono from "./Icono.astro";
               <div class="form-group has-icon">
                 <label for="telefono">
                   <i class="bi bi-telephone-fill"></i>
-                  Teléfono
+                  {r.fields.phoneLabel}
                 </label>
                 <input
                   type="tel"
@@ -127,7 +136,7 @@ import Icono from "./Icono.astro";
                   name="telefono"
                   required
                   inputmode="tel"
-                  placeholder="Ej: 0992577409"
+                  placeholder={r.fields.phonePlaceholder}
                   autocomplete="tel"
                   aria-describedby="err-telefono"
                 />
@@ -140,23 +149,20 @@ import Icono from "./Icono.astro";
               <div class="form-group has-icon">
                 <label for="combo">
                   <i class="bi bi-hand-index-thumb-fill"></i>
-                  Servicio o combo
+                  {r.fields.comboLabel}
                 </label>
                 <select id="combo" name="combo" required aria-describedby="err-combo">
-                  <option value="" disabled selected>— Selecciona —</option>
-                  <option value="entrada-general">Entrada General ($7.00)</option>
-                  <option value="tarifa-preferencial">Tarifa Preferencial ($4.00)</option>
-                  <option value="combo-bano-cajon">Combo baño de cajón ($15.00)</option>
-                  <option value="combo-1-parejas">Combo 1: Habitación + piscina ($25.00)</option>
-                  <option value="combo-2-completo">Combo Completo parejas ($37.00)</option>
-                  <option value="combo-decoracion">Combo Decoración (desde $35.00)</option>
+                  <option value="" disabled selected>{r.fields.comboPlaceholder}</option>
+                  {r.fields.comboOptions.map((opt) => (
+                    <option value={opt.value}>{opt.label}</option>
+                  ))}
                 </select>
                 <p id="err-combo" class="field-error" hidden></p>
               </div>
               <div class="form-group has-icon">
                 <label for="personas">
                   <i class="bi bi-people-fill"></i>
-                  Personas
+                  {r.fields.peopleLabel}
                 </label>
                 <input
                   type="number"
@@ -165,7 +171,7 @@ import Icono from "./Icono.astro";
                   min="1"
                   max="20"
                   required
-                  placeholder="Ej: 4"
+                  placeholder={r.fields.peoplePlaceholder}
                   aria-describedby="err-personas"
                 />
                 <p id="err-personas" class="field-error" hidden></p>
@@ -176,25 +182,25 @@ import Icono from "./Icono.astro";
             <div class="form-group has-icon">
               <label for="fecha">
                 <i class="bi bi-calendar3-event-fill"></i>
-                Fecha deseada
+                {r.fields.dateLabel}
               </label>
               <input type="date" id="fecha" name="fecha" required aria-describedby="err-fecha" />
               <p id="err-fecha" class="field-error" hidden></p>
-              <p class="field-hint">Atendemos jueves a domingo y feriados.</p>
+              <p class="field-hint">{r.fields.dateHint}</p>
             </div>
 
             <!-- Notas -->
             <div class="form-group has-icon">
               <label for="notas">
                 <i class="bi bi-chat-left-text-fill"></i>
-                Notas adicionales
-                <span class="optional">(opcional)</span>
+                {r.fields.notesLabel}
+                <span class="optional">{r.fields.notesOptional}</span>
               </label>
               <textarea
                 id="notas"
                 name="notas"
                 rows="3"
-                placeholder="Celebración especial, accesibilidad, preferencias…"
+                placeholder={r.fields.notesPlaceholder}
               ></textarea>
             </div>
 
@@ -202,11 +208,11 @@ import Icono from "./Icono.astro";
             <div class="form-actions">
               <button type="submit" class="btn-whatsapp-submit">
                 <i class="bi bi-whatsapp"></i>
-                Reservar por WhatsApp
+                {r.submitLabel}
               </button>
               <p class="form-note">
                 <i class="bi bi-lightning-charge-fill"></i>
-                Confirmación rápida · Sin costo de reserva
+                {r.submitNote}
               </p>
             </div>
           </form>
@@ -718,11 +724,14 @@ import Icono from "./Icono.astro";
   const summary = document.getElementById("form-error-summary");
   const submitBtnOriginal = submitBtn?.innerHTML;
 
-  // Date: min = today
+  // Date: min = today (local date, avoids UTC shift after 19:00 EC)
   const fechaInput = document.getElementById("fecha") as HTMLInputElement | null;
   if (fechaInput) {
-    const today = new Date().toISOString().split("T")[0];
-    fechaInput.setAttribute("min", today);
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    fechaInput.setAttribute("min", `${year}-${month}-${day}`);
   }
 
   const setError = (id: string, input: HTMLElement | null, message: string) => {
@@ -751,6 +760,10 @@ import Icono from "./Icono.astro";
   };
 
   if (form) {
+    const i18n = JSON.parse(form.dataset.i18n || "{}");
+    const errCopy = i18n.errors || {};
+    const waTpl = i18n.waTemplate || {};
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const nombreEl = form.querySelector("#nombre") as HTMLInputElement;
@@ -769,43 +782,50 @@ import Icono from "./Icono.astro";
       const errors: string[] = [];
 
       if (nombre.length < 3) {
-        errors.push("Escribe tu nombre completo.");
-        setError("err-nombre", nombreEl, "Escribe tu nombre completo (mín. 3 letras).");
+        errors.push(errCopy.nameSummary);
+        setError("err-nombre", nombreEl, errCopy.nameField);
       } else setError("err-nombre", nombreEl, "");
 
       if (!isValidEcuadorPhone(telefono)) {
-        errors.push("Revisa el teléfono: usa un móvil válido (ej. 0992577409).");
-        setError("err-telefono", telefonoEl, "Usa un número válido de Ecuador (ej. 0992577409).");
+        errors.push(errCopy.phoneSummary);
+        setError("err-telefono", telefonoEl, errCopy.phoneField);
       } else setError("err-telefono", telefonoEl, "");
 
       if (!combo) {
-        errors.push("Selecciona un servicio o combo.");
-        setError("err-combo", comboEl, "Selecciona un servicio o combo.");
+        errors.push(errCopy.comboSummary);
+        setError("err-combo", comboEl, errCopy.comboField);
       } else setError("err-combo", comboEl, "");
 
       if (!fecha) {
-        errors.push("Elige la fecha deseada.");
-        setError("err-fecha", fechaEl, "Elige la fecha deseada.");
+        errors.push(errCopy.dateRequiredSummary);
+        setError("err-fecha", fechaEl, errCopy.dateRequiredField);
       } else if (!isOpenDay(fecha)) {
-        errors.push("Atendemos de jueves a domingo. Elige un día dentro de ese horario.");
-        setError("err-fecha", fechaEl, "Cerrado lun-mié. Atendemos de jueves a domingo y feriados.");
+        errors.push(errCopy.dateClosedSummary);
+        setError("err-fecha", fechaEl, errCopy.dateClosedField);
       } else setError("err-fecha", fechaEl, "");
 
       if (!personasEl.value || isNaN(personasNum) || personasNum < 1 || personasNum > 20) {
-        errors.push("Indica el número de personas (1 a 20). Para grupos mayores, escríbenos.");
-        setError("err-personas", personasEl, "De 1 a 20 personas. Grupos mayores por WhatsApp.");
+        errors.push(errCopy.peopleSummary);
+        setError("err-personas", personasEl, errCopy.peopleField);
       } else setError("err-personas", personasEl, "");
 
       if (summary) {
         if (errors.length) {
           summary.hidden = false;
-          summary.innerHTML = "<strong>Revisa estos datos:</strong><br>• " + errors.join("<br>• ");
+          summary.textContent = "";
+          const heading = document.createElement("strong");
+          heading.textContent = i18n.summaryTitle || "Revisa estos datos:";
+          summary.appendChild(heading);
+          errors.forEach((errText) => {
+            summary.appendChild(document.createElement("br"));
+            summary.appendChild(document.createTextNode(`• ${errText}`));
+          });
           const firstInvalid = form.querySelector('[aria-invalid="true"]') as HTMLElement | null;
           firstInvalid?.focus();
           return;
         }
         summary.hidden = true;
-        summary.innerHTML = "";
+        summary.textContent = "";
       } else if (errors.length) return;
 
       const comboLabel = comboEl.options[comboEl.selectedIndex]?.text || combo;
@@ -813,32 +833,34 @@ import Icono from "./Icono.astro";
       const notas = notasEl.value.trim();
 
       const fechaFormateada = fecha
-        ? new Date(`${fecha}T12:00:00`).toLocaleDateString("es-EC", {
+        ? new Date(`${fecha}T12:00:00`).toLocaleDateString(i18n.dateLocale || "es-EC", {
             weekday: "long",
             day: "2-digit",
             month: "long",
             year: "numeric",
           })
-        : "No especificada";
+        : waTpl.unspecifiedDate;
 
+      const peopleUnit = Number(personas) > 1 ? waTpl.personPlural : waTpl.personSingular;
       const msg = encodeURIComponent(
-        `👋 *¡Hola! Estoy interesado/a en reservar en Manantial Rey de Francia*\n\n` +
-        `📋 *DATOS DE MI VISITA*\n` +
-        `• 👤 *Nombre:* ${nombre}\n` +
-        `• 📱 *Teléfono:* ${telefono}\n` +
-        `• 🎯 *Servicio o Combo:* ${comboLabel}\n` +
-        `• 📅 *Fecha estimada:* ${fechaFormateada}\n` +
-        `• 👥 *Personas:* ${personas} persona${Number(personas) > 1 ? "s" : ""}\n\n` +
-        `💬 *Detalles o consultas:* \n` +
-        `• ${notas || "Ninguna adicional"}\n\n` +
-        `✨ *¿Me confirman disponibilidad para esta fecha y cómo asegurar mi cupo? ¡Muchas gracias!*`
+        `${waTpl.greeting}\n\n` +
+        `${waTpl.sectionTitle}\n` +
+        `${waTpl.namePrefix} ${nombre}\n` +
+        `${waTpl.phonePrefix} ${telefono}\n` +
+        `${waTpl.comboPrefix} ${comboLabel}\n` +
+        `${waTpl.datePrefix} ${fechaFormateada}\n` +
+        `${waTpl.peoplePrefix} ${personas} ${peopleUnit}\n\n` +
+        `${waTpl.notesTitle} \n` +
+        `• ${notas || waTpl.noNotes}\n\n` +
+        `${waTpl.closing}`
       );
 
+      const waNumber = form.dataset.wa || "593992577409";
       // Apertura síncrona para evitar bloqueo de popups
-      window.open(`https://wa.me/593992577409?text=${msg}`, "_blank", "noopener");
+      window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank", "noopener");
 
       if (submitBtn && submitBtnOriginal) {
-        submitBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i> ¡Abriendo WhatsApp…!';
+        submitBtn.innerHTML = `<i class="bi bi-check-circle-fill"></i> ${i18n.openingWa}`;
         submitBtn.disabled = true;
         setTimeout(() => {
           submitBtn.innerHTML = submitBtnOriginal;

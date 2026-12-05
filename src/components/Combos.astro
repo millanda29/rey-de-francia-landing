@@ -1,81 +1,30 @@
 ---
 import Icono from "./Icono.astro";
+import { buildWhatsAppUrl } from "../data/site";
+import { getTranslations, type Locale } from "../i18n";
 
-export interface Combo {
-  name: string;
-  price: string;
-  iconName: string;
-  featured?: boolean;
-  features: string[];
+interface Props {
+  locale?: Locale;
 }
 
-export const combos: Combo[] = [
-  {
-    name: "Combo baño de cajón",
-    price: "$15.00",
-    iconName: "sauna",
-    features: [
-      "Sesión de masaje Ceragem para relajar el cuerpo",
-      "Baño de cajón para una experiencia térmica tradicional",
-      "Ayuda a liberar tensiones y reducir el estrés",
-      "Ideal para complementar tu rutina de bienestar",
-      "Ambiente cómodo y enfocado en la relajación",
-    ],
-  }, 
-  {
-    name: "Combo 1: Habitación + piscina",
-    price: "$25.00",
-    iconName: "pareja",
-    featured: true,
-    features: [
-      "Plan para parejas",
-      "Habitación privada + acceso a piscina",
-      "Servicios compartidos: piscina, sauna, turco, hidromasaje y chorros",
-      "Tiempo de uso: 4 horas 30 minutos",
-      "Reserva con al menos 2 días de anticipación",
-    ],
-  },
-  {
-    name: "Combo 2: Combo Completo",
-    price: "$37.00",
-    iconName: "estrella",
-    features: [
-      "Plan para parejas",
-      "Habitación privada + acceso a piscina",
-      "Incluye masaje Ceragem + baño de cajón",
-      "Servicios compartidos: piscina, sauna, turco, hidromasaje y chorros",
-      "Tiempo de uso: 4 horas 30 minutos",
-      "Reserva con al menos 2 días de anticipación",
-    ],
-  },
-  {
-    name: "Combo Decoración",
-    price: "Desde $35.00",
-    iconName: "descuento",
-    features: [
-      "Habitación decorada privada con temática especial",
-      "Variedad de opciones para personalizar tu experiencia (romántica, cumpleaños, aniversario, etc.)",
-      "Incluye acceso a piscina, sauna, turco, hidromasaje y chorros",
-      "Tiempo de uso: 4 horas 30 minutos",
-      "Reserva previa con 1 o 2 días de anticipación",
-    ],
-  },
-];
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
+const combos = t.combos.items;
 ---
 
 <section id="combos" class="combos">
   <div class="container">
     <div class="section-header">
-      <span class="section-kicker">Combos recomendados</span>
-      <h2>Planes listos para elegir y disfrutar</h2>
-      <p>Opciones para parejas y celebraciones, con planes desde $15. Reserva en minutos.</p>
+      <span class="section-kicker">{t.combos.kicker}</span>
+      <h2>{t.combos.title}</h2>
+      <p>{t.combos.subtitle}</p>
     </div>
 
     <div class="combos-grid">
       {
         combos.map((combo) => (
           <article class:list={["combo-card", { featured: combo.featured }]}>
-            {combo.featured && <div class="badge">Más solicitado</div>}
+            {combo.featured && <div class="badge">{t.combos.featuredBadge}</div>}
             <div class="combo-icon"><Icono name={combo.iconName} size="40" /></div>
             <h3>{combo.name}</h3>
             <div class="combo-price">{combo.price}</div>
@@ -88,11 +37,15 @@ export const combos: Combo[] = [
               ))}
             </ul>
             <a
-              href={`https://wa.me/593992577409?text=${encodeURIComponent(`¡Hola! Estuve viendo sus servicios en la página web y me interesa consultar por el *${combo.name}* (${combo.price}). ¿Tienen disponibilidad de fechas para coordinar una visita? ¡Muchas gracias!`)}`}
+              href={buildWhatsAppUrl(
+                t.combos.waTemplate
+                  .replace("{name}", combo.name)
+                  .replace("{price}", combo.price)
+              )}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-combo"
-            >Reserva tu visita</a>
+            >{t.combos.ctaLabel}</a>
           </article>
         ))
       }
