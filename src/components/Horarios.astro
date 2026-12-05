@@ -1,84 +1,93 @@
 ---
 import Icono from "./Icono.astro";
+import { SITE, buildWhatsAppUrl } from "../data/site";
+import { getTranslations, type Locale } from "../i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
 ---
 
 <section class="horarios" id="horarios">
   <div class="container">
-    <h2>Estamos listos para recibirte</h2>
+    <h2>{t.horarios.title}</h2>
 
     <div class="horarios-grid">
       <div class="card horarios-card">
-        <h3><Icono name="reloj" size="28" /> Horarios para tu visita</h3>
+        <h3><Icono name="reloj" size="28" /> {t.horarios.scheduleTitle}</h3>
 
         <div class="horario-item">
-          <span class="dia">Jueves y Viernes</span>
-          <span class="hora">10:00 a 18:00</span>
+          <span class="dia">{t.horarios.weekdaysLabel}</span>
+          <span class="hora">{t.horarios.weekdaysHours}</span>
         </div>
 
-        <div class="promo-horario" role="note" aria-label="Promoción vigente entre semana">
-          <p class="promo-horario-title">Promoción entre semana: 2x1 en entradas de adultos</p>
-          <p class="promo-horario-copy">Válida únicamente jueves y viernes. No aplica en feriados, días festivos ni fines de semana.</p>
+        <div class="promo-horario" role="note" aria-label={t.horarios.promoAria}>
+          <p class="promo-horario-title">{t.horarios.promoTitle}</p>
+          <p class="promo-horario-copy">{t.horarios.promoCopy}</p>
         </div>
 
         <div class="horario-item festivo">
-          <span class="dia">Sábados, Domingos y Feriados</span>
-          <span class="hora">8:30 a 18:00</span>
+          <span class="dia">{t.horarios.weekendLabel}</span>
+          <span class="hora">{t.horarios.weekendHours}</span>
         </div>
 
-        <p class="nota-horario">Consulta promociones vigentes para feriados antes de reservar.</p>
+        <p class="nota-horario">{t.horarios.holidayNote}</p>
       </div>
 
       <div class="card contacto-card">
-        <h3><Icono name="ubicacion" size="28" /> Estamos ubicados</h3>
+        <h3><Icono name="ubicacion" size="28" /> {t.horarios.locationTitle}</h3>
 
         <div class="contacto-item">
           <Icono name="ubicacion" size="24" />
           <div>
-            <p class="label">Encuéntranos en</p>
-            <p class="valor">Calle Rafael García S33-239 y Ramón Cabrera, Chillogallo - Quito</p>
+            <p class="label">{t.horarios.findUsLabel}</p>
+            <p class="valor">{SITE.address}</p>
           </div>
         </div>
 
         <div class="contacto-item">
           <Icono name="maps" size="24" />
           <div>
-            <p class="label">Cómo llegar</p>
-            <a href="https://maps.app.goo.gl/z8J8EPYUiVJvBUS26" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+            <p class="label">{t.horarios.directionsLabel}</p>
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">{t.horarios.openMaps}</a>
           </div>
         </div>
 
         <div class="contacto-item">
           <Icono name="telefono" size="24" />
           <div>
-            <p class="label">Llámanos</p>
-            <p class="valor"><a href="tel:+593223035551">(02) 303 5551</a> / <a href="tel:+593992577409">0992 577 409</a></p>
+            <p class="label">{t.horarios.callUsLabel}</p>
+            <p class="valor"><a href={SITE.landlineTel}>{SITE.landlineDisplay}</a> / <a href={SITE.mobileTel}>{SITE.mobileDisplay}</a></p>
           </div>
         </div>
 
         <div class="contacto-item">
           <Icono name="whatsapp" size="24" />
           <div>
-            <p class="label">WhatsApp</p>
-            <p class="valor"><a href={`https://wa.me/593992577409?text=${encodeURIComponent("¡Hola! Quisiera consultar sobre los horarios de atención y cómo llegar a Manantial Rey de Francia en Chillogallo. ¡Muchas gracias!")}`} target="_blank" rel="noopener noreferrer">0992 577 409</a></p>
+            <p class="label">{t.horarios.whatsappLabel}</p>
+            <p class="valor"><a href={buildWhatsAppUrl(t.horarios.waMessage)} target="_blank" rel="noopener noreferrer">{SITE.mobileDisplay}</a></p>
           </div>
         </div>
       </div>
 
       <div class="card redes-card">
-        <h3><Icono name="compartir" size="28" /> Síguenos</h3>
+        <h3><Icono name="compartir" size="28" /> {t.horarios.followTitle}</h3>
 
         <div class="redes-grid">
-          <a href="https://www.facebook.com/hostalreydefrancia" target="_blank" class="red-link facebook" rel="noopener noreferrer">
+          <a href={SITE.social.facebook} target="_blank" class="red-link facebook" rel="noopener noreferrer">
             <Icono name="facebook" size="32" />
             <span>Facebook</span>
           </a>
 
-          <a href="https://www.instagram.com/manantialreydefrancia" target="_blank" class="red-link instagram" rel="noopener noreferrer">
+          <a href={SITE.social.instagram} target="_blank" class="red-link instagram" rel="noopener noreferrer">
             <Icono name="instagram" size="32" />
             <span>Instagram</span>
           </a>
 
-          <a href="https://www.tiktok.com/@manantialreydefra" target="_blank" class="red-link tiktok" rel="noopener noreferrer">
+          <a href={SITE.social.tiktok} target="_blank" class="red-link tiktok" rel="noopener noreferrer">
             <Icono name="tiktok" size="32" />
             <span>TikTok</span>
           </a>
@@ -92,11 +101,12 @@ import Icono from "./Icono.astro";
   .horarios {
     padding: var(--spacing-2xl) var(--spacing-lg);
     background:
-      radial-gradient(700px 360px at 5% 20%, rgba(86, 177, 227, 0.1), transparent),
+      radial-gradient(700px 360px at 5% 20%, rgba(86, 177, 227, 0.16), transparent),
+      radial-gradient(600px 340px at 95% 80%, rgba(207, 169, 75, 0.12), transparent),
       var(--color-white);
   }
   .container { max-width: 1280px; margin: 0 auto; }
-  .horarios h2 { font-size: 2.5rem; color: var(--color-primary); text-align: center; margin-bottom: var(--spacing-2xl); }
+  .horarios h2 { color: var(--color-primary); text-align: center; margin-bottom: var(--spacing-2xl); }
 
   .horarios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-xl); }
 
@@ -107,8 +117,12 @@ import Icono from "./Icono.astro";
     box-shadow: 0 4px 15px rgba(15, 23, 42, 0.1);
     transition: all 0.3s ease;
     animation: slideUp 0.6s ease-out;
+    border-bottom: 4px solid transparent;
   }
   .card:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(15, 23, 42, 0.15); }
+  .horarios-card:hover { border-bottom-color: var(--color-pool); }
+  .contacto-card:hover { border-bottom-color: var(--color-gold); }
+  .redes-card:hover { border-bottom-color: var(--color-royal); }
 
   @keyframes slideUp {
     from { opacity: 0; transform: translateY(30px); }
@@ -117,15 +131,18 @@ import Icono from "./Icono.astro";
 
   .card h3 { font-size: 1.5rem; color: var(--color-primary); margin-bottom: var(--spacing-lg); display: flex; align-items: center; gap: var(--spacing-md); }
   .card h3 :global(svg) { color: var(--color-accent); }
+  .contacto-card h3 :global(svg) { color: var(--color-gold); }
+  .redes-card h3 :global(svg) { color: var(--color-royal); }
 
   .horario-item { display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-border); gap: var(--spacing-md); }
   .horario-item:last-of-type { border-bottom: none; }
 
   .horario-item.festivo {
-    background: rgba(86, 177, 227, 0.06);
+    background: linear-gradient(135deg, rgba(86, 177, 227, 0.1) 0%, rgba(86, 177, 227, 0.04) 100%);
     padding: var(--spacing-md);
     border-radius: var(--radius-md);
     margin-top: var(--spacing-md);
+    border-left: 3px solid var(--color-pool);
   }
 
   .horario-item .dia { font-weight: 600; color: var(--color-primary); }
@@ -173,6 +190,8 @@ import Icono from "./Icono.astro";
   .contacto-item :global(svg) { color: var(--color-gold); flex-shrink: 0; margin-top: 4px; }
   .contacto-item .label { font-size: 0.9rem; color: var(--color-text-lighter); font-weight: 600; margin-bottom: 2px; }
   .contacto-item .valor { color: var(--color-primary); font-weight: 500; }
+  .contacto-item .valor a { color: var(--color-royal); font-weight: 600; }
+  .contacto-item .valor a:hover { color: var(--color-gold-dark); }
 
   .redes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
 

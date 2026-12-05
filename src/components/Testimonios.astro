@@ -1,92 +1,30 @@
 ---
 import Icono from "./Icono.astro";
+import { SITE } from "../data/site";
+import { getTranslations, type Locale } from "../i18n";
 
-// Componente: Testimonios - Opiniones de clientes
-// TODO: reemplazar los textos de abajo por las reseñas reales copiadas desde
-// https://maps.app.goo.gl/z8J8EPYUiVJvBUS26 (nombre, fecha, texto).
-// NOTA: no publicar schema Review/AggregateRating ni sello "Publicado en Google"
-// hasta tener el contenido verificado.
-interface Testimonial {
-  name: string;
-  role: string;
-  comment: string;
-  rating: number;
-  date: string;
-  avatarChar: string;
+interface Props {
+  locale?: Locale;
 }
 
-const REVIEWS_URL = "https://maps.app.goo.gl/z8J8EPYUiVJvBUS26";
-
-const testimonials: Testimonial[] = [
-  {
-    name: "Andrea M.",
-    role: "Visita en pareja",
-    comment:
-      "Nos encantó porque todo fue claro desde la reserva. Llegamos, disfrutamos la habitación y el tiempo se aprovechó al máximo.",
-    rating: 5,
-    date: "",
-    avatarChar: "A",
-  },
-  {
-    name: "Carlos P.",
-    role: "Plan familiar",
-    comment:
-      "Fuimos con niños y adultos, y todos encontraron algo para disfrutar. El lugar está bien organizado y la atención fue muy amable.",
-    rating: 5,
-    date: "",
-    avatarChar: "C",
-  },
-  {
-    name: "Paola R.",
-    role: "Cliente frecuente",
-    comment:
-      "Lo mejor es que las tarifas son claras y justas. Siempre sé cuánto voy a pagar y el servicio mantiene buena calidad.",
-    rating: 5,
-    date: "",
-    avatarChar: "P",
-  },
-  {
-    name: "Luis F.",
-    role: "Escapada de fin de semana",
-    comment:
-      "Tomamos un combo para pareja y valió totalmente la pena. El ambiente fue cómodo, privado y perfecto para desconectarnos.",
-    rating: 5,
-    date: "",
-    avatarChar: "L",
-  },
-  {
-    name: "Valeria T.",
-    role: "Celebracion especial",
-    comment:
-      "Reservamos por aniversario y todo salió excelente. La decoración y los detalles hicieron que fuera un momento inolvidable.",
-    rating: 5,
-    date: "",
-    avatarChar: "V",
-  },
-  {
-    name: "Roberto G.",
-    role: "Primera visita",
-    comment:
-      "Me gustó que no hubo sorpresas: horarios, tiempos y condiciones bien explicados. Eso da mucha confianza para volver.",
-    rating: 5,
-    date: "",
-    avatarChar: "R",
-  },
-];
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
+const REVIEWS_URL = SITE.mapsUrl;
+const testimonials = t.testimonios.items;
 ---
 
 <section class="testimonios">
   <div class="container">
     <div class="section-header">
-      <span class="section-kicker">Opiniones</span>
-      <h2>Clientes que ya lo vivieron</h2>
+      <span class="section-kicker">{t.testimonios.kicker}</span>
+      <h2>{t.testimonios.title}</h2>
     </div>
 
     <div class="testimonios-grid">
       {
         testimonials.map((testimonial) => (
           <article class="testimonial-card">
-            <div class="rating" role="img" aria-label={`Calificación: ${testimonial.rating} de 5 estrellas`}>
+            <div class="rating" role="img" aria-label={`${t.testimonios.ratingAriaPrefix} ${testimonial.rating} ${t.testimonios.ratingAriaSuffix}`}>
               {Array.from({ length: testimonial.rating }).map(() => (
                 <Icono name="estrella" size="16" />
               ))}
@@ -106,7 +44,7 @@ const testimonials: Testimonial[] = [
 
     <div class="testimonios-cta">
       <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" class="btn-review">
-        <Icono name="estrella" size="18" /> Déjanos tu reseña en Google
+        <Icono name="estrella" size="18" /> {t.testimonios.ctaLabel}
       </a>
     </div>
   </div>
@@ -116,8 +54,8 @@ const testimonials: Testimonial[] = [
   .testimonios {
     padding: var(--spacing-2xl) 0;
     background:
-      radial-gradient(860px 320px at 8% 12%, rgba(86, 177, 227, 0.12), transparent),
-      radial-gradient(760px 300px at 92% 88%, rgba(207, 169, 75, 0.1), transparent),
+      radial-gradient(860px 320px at 8% 12%, rgba(86, 177, 227, 0.18), transparent),
+      radial-gradient(760px 300px at 92% 88%, rgba(207, 169, 75, 0.16), transparent),
       var(--color-bg);
   }
 
@@ -153,13 +91,16 @@ const testimonials: Testimonial[] = [
     padding: var(--spacing-xl);
     border-radius: var(--radius-xl);
     border-left: 4px solid var(--color-gold);
+    border-top: 3px solid rgba(86, 177, 227, 0.25);
     transition: all 0.3s ease;
     grid-column: span 4;
+    box-shadow: 0 4px 16px rgba(11, 29, 58, 0.06);
   }
 
   .testimonial-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(31, 41, 55, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(26, 62, 122, 0.14);
+    border-top-color: var(--color-pool);
   }
 
   .rating {
@@ -231,8 +172,9 @@ const testimonials: Testimonial[] = [
   }
 
   .role {
-    color: var(--color-text-light);
+    color: var(--color-gold-dark);
     font-size: 0.9rem;
+    font-weight: 600;
     margin: 4px 0 0 0;
   }
 

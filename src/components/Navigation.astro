@@ -1,51 +1,71 @@
 ---
+import { buildWhatsAppUrl } from "../data/site";
+import { getTranslations, getLocalizedPath, type Locale } from "../i18n";
+
 interface Props {
+  locale?: Locale;
   currentPage?: string;
 }
 
-const { currentPage = "inicio" } = Astro.props;
+const { locale = "es", currentPage = "inicio" } = Astro.props;
+const t = getTranslations(locale);
+const homePath = getLocalizedPath(locale);
+const isHome = Astro.url.pathname === homePath || Astro.url.pathname === `${homePath}index.html`;
+const anchorPrefix = isHome ? "" : homePath;
 ---
 
 <header class="navbar">
   <div class="container">
     <div class="navbar-content">
-      <a href="/" class="logo">
-        <img src="/assets/favicon.webp" alt="Rey de Francia - Piscina y Hostal" class="logo-img" width="46" height="46" />
+      <a href={getLocalizedPath(locale)} class="logo">
+        <img src="/assets/favicon.webp" alt={t.nav.logoAlt} class="logo-img" width="46" height="46" />
         <span class="logo-text-wrap">
-          <span class="logo-kicker">Piscinas - Hostal</span>
-          <span class="logo-text">Manantial Rey de Francia</span>
+          <span class="logo-kicker">{t.nav.kicker}</span>
+          <span class="logo-text">{t.nav.brand}</span>
         </span>
       </a>
 
-      <nav class="nav-menu" aria-label="Navegación principal">
-        <a href="#servicios" class:list={["nav-link", { active: currentPage === "servicios" }]}>
-          Servicios
+      <nav class="nav-menu" aria-label={t.nav.mainAria}>
+        <a href={`${anchorPrefix}#servicios`} class:list={["nav-link", { active: currentPage === "servicios" }]}>
+          {t.nav.links.servicios}
         </a>
-        <a href="#instalaciones" class:list={["nav-link", { active: currentPage === "instalaciones" }]}>
-          Instalaciones
+        <a href={`${anchorPrefix}#instalaciones`} class:list={["nav-link", { active: currentPage === "instalaciones" }]}>
+          {t.nav.links.instalaciones}
         </a>
-        <a href="#combos" class:list={["nav-link", { active: currentPage === "combos" }]}>
-          Combos
+        <a href={`${anchorPrefix}#combos`} class:list={["nav-link", { active: currentPage === "combos" }]}>
+          {t.nav.links.combos}
         </a>
-        <a href="#tarifas" class:list={["nav-link", { active: currentPage === "tarifas" }]}>
-          Tarifas
+        <a href={`${anchorPrefix}#tarifas`} class:list={["nav-link", { active: currentPage === "tarifas" }]}>
+          {t.nav.links.tarifas}
         </a>
-        <a href="#ubicacion" class:list={["nav-link", { active: currentPage === "ubicacion" }]}>
-          Ubicación
+        <a href={`${anchorPrefix}#ubicacion`} class:list={["nav-link", { active: currentPage === "ubicacion" }]}>
+          {t.nav.links.ubicacion}
         </a>
-        <a href="#faq" class:list={["nav-link", { active: currentPage === "faq" }]}>
-          FAQ
+        <a href={`${anchorPrefix}#faq`} class:list={["nav-link", { active: currentPage === "faq" }]}>
+          {t.nav.links.faq}
         </a>
+        <div class="lang-switch" role="group" aria-label={t.nav.langSwitcherAria}>
+          <a href={getLocalizedPath("es")} class:list={["lang-btn", { active: locale === "es" }]} hreflang="es" lang="es">ES</a>
+          <a href={getLocalizedPath("en")} class:list={["lang-btn", { active: locale === "en" }]} hreflang="en" lang="en">EN</a>
+        </div>
         <a
-          href="#reservas"
+          href={`${anchorPrefix}#reservas`}
           class="nav-link cta-link"
         >
           <i class="bi bi-whatsapp"></i>
-          Reserva ahora
+          {t.nav.links.ctaDesktop}
         </a>
       </nav>
 
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label={t.nav.openMenu}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-open-label={t.nav.openMenu}
+        data-close-label={t.nav.closeMenu}
+      >
         <span></span>
         <span></span>
         <span></span>
@@ -53,22 +73,28 @@ const { currentPage = "inicio" } = Astro.props;
     </div>
   </div>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
-    <a href="#servicios">Servicios</a>
-    <a href="#instalaciones">Instalaciones</a>
-    <a href="#combos">Combos</a>
-    <a href="#tarifas">Tarifas</a>
-    <a href="#ubicacion">Ubicación</a>
-    <a href="#faq">FAQ</a>
-    <a href="#reservas" class="nav-secondary-link">Formulario de reserva</a>
+  <nav class="mobile-menu" id="mobile-menu" aria-label={t.nav.mobileAria}>
+    <div class="mobile-lang-row">
+      <div class="lang-switch" role="group" aria-label={t.nav.langSwitcherAria}>
+        <a href={getLocalizedPath("es")} class:list={["lang-btn", { active: locale === "es" }]} hreflang="es" lang="es">ES</a>
+        <a href={getLocalizedPath("en")} class:list={["lang-btn", { active: locale === "en" }]} hreflang="en" lang="en">EN</a>
+      </div>
+    </div>
+    <a href={`${anchorPrefix}#servicios`}>{t.nav.links.servicios}</a>
+    <a href={`${anchorPrefix}#instalaciones`}>{t.nav.links.instalaciones}</a>
+    <a href={`${anchorPrefix}#combos`}>{t.nav.links.combos}</a>
+    <a href={`${anchorPrefix}#tarifas`}>{t.nav.links.tarifas}</a>
+    <a href={`${anchorPrefix}#ubicacion`}>{t.nav.links.ubicacion}</a>
+    <a href={`${anchorPrefix}#faq`}>{t.nav.links.faq}</a>
+    <a href={`${anchorPrefix}#reservas`} class="nav-secondary-link">{t.nav.links.formSecondary}</a>
     <a
-      href={`https://wa.me/593992577409?text=${encodeURIComponent("¡Hola! Estuve viendo su página web y quisiera consultar información y disponibilidad para visitar Manantial Rey de Francia. ¡Muchas gracias!")}`}
+      href={buildWhatsAppUrl(t.nav.mobileWaMessage)}
       target="_blank"
       rel="noopener noreferrer"
       class="cta-link"
     >
       <i class="bi bi-whatsapp"></i>
-      Reserva por WhatsApp
+      {t.nav.links.ctaMobile}
     </a>
   </nav>
 </header>
@@ -284,6 +310,61 @@ const { currentPage = "inicio" } = Astro.props;
 
   .mobile-menu .cta-link i { font-size: 18px; }
 
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem;
+    border-radius: 9999px;
+    background: rgba(26, 62, 122, 0.08);
+    border: 1px solid rgba(26, 62, 122, 0.14);
+    gap: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    padding: 0.25rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-stone-600);
+    line-height: 1.2;
+    transition: background var(--transition-standard), color var(--transition-standard);
+  }
+
+  .lang-btn:hover {
+    color: var(--color-royal);
+  }
+
+  .lang-btn.active {
+    background: var(--color-deep);
+    color: var(--color-white);
+  }
+
+  .mobile-lang-row {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(26, 62, 122, 0.1);
+    margin-bottom: 0.25rem;
+  }
+
+  .mobile-menu .lang-btn {
+    padding: 0.3rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+  }
+
+  .mobile-menu .lang-btn.active {
+    background: var(--color-deep);
+    color: var(--color-white);
+  }
+
+  .mobile-menu .lang-btn.active:hover {
+    background: var(--color-deep);
+    color: var(--color-white);
+  }
+
   @media (max-width: 900px) {
     .nav-menu { display: none; }
     .menu-toggle { display: flex; }
@@ -304,20 +385,43 @@ const { currentPage = "inicio" } = Astro.props;
   const mobileMenu = document.getElementById("mobile-menu");
 
   if (menuToggle && mobileMenu) {
+    const openLabel = menuToggle.dataset.openLabel || "Abrir menú";
+    const closeLabel = menuToggle.dataset.closeLabel || "Cerrar menú";
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove("active");
+      menuToggle.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", openLabel);
+    };
+
     menuToggle.addEventListener("click", () => {
       const isOpen = mobileMenu.classList.toggle("active");
       menuToggle.classList.toggle("active", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+      menuToggle.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
     });
 
     document.querySelectorAll(".mobile-menu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menú");
-      });
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("active")) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        mobileMenu.classList.contains("active") &&
+        e.target instanceof Node &&
+        !mobileMenu.contains(e.target) &&
+        !menuToggle.contains(e.target)
+      ) {
+        closeMenu();
+      }
     });
   }
 </script>
