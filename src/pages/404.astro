@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+  locale="es"
+  title="Página no encontrada | Manantial Rey de Francia"
+  noindex={true}
+>
+  <Navigation locale="es" />
+  <main id="contenido-principal" class="not-found section-bg-ivory">
+    <div class="container-brand not-found-inner">
+      <div class="surface-card not-found-card">
+        <span class="section-kicker">Error 404</span>
+        <h1>Esta página no existe</h1>
+        <p>
+          El enlace que seguiste puede haber cambiado o no está disponible. Vuelve al inicio para explorar nuestra piscina temperada, sauna, turco y combos.
+        </p>
+        <div class="not-found-actions">
+          <a href="/" class="btn-primary">Ir al inicio (Español)</a>
+          <a href="/en/" class="btn-outline">Go to Home (English)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer locale="es" />
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .not-found-inner {
+    display: flex;
+    justify-content: center;
+  }
+
+  .not-found-card {
+    max-width: 640px;
+    width: 100%;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .not-found-card h1 {
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+    color: var(--color-deep);
+  }
+
+  .not-found-card p {
+    color: var(--color-text-light);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+</style>

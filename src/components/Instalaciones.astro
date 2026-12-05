@@ -1,123 +1,24 @@
 ---
-// Componente: Carrusel de instalaciones con fotos actualizadas y encuadre responsive vertical/cuadrado
-interface InstalacionSlide {
-  image: string;
-  alt: string;
-  caption: string;
-  tag: string;
-  width: number;
-  height: number;
+import { getTranslations, type Locale } from "../i18n";
+
+interface Props {
+  locale?: Locale;
 }
 
-const instalaciones: InstalacionSlide[] = [
-  {
-    image: "/assets/images/piscina.webp",
-    alt: "Piscina temperada techada en Manantial Rey de Francia",
-    caption: "Piscina temperada techada para toda la familia",
-    tag: "Piscina",
-    width: 1200,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/piscinaposterior.webp",
-    alt: "Piscina temperada con área de descanso y asoleadoras",
-    caption: "Piscina amplia con zona de descanso y asoleadoras",
-    tag: "Área Recreativa",
-    width: 1200,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/hidromasaje.webp",
-    alt: "Hidromasaje con hidrojets y agua temperada",
-    caption: "Hidromasaje con hidrojets para relajación total",
-    tag: "Hidromasaje",
-    width: 1200,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/sauna.webp",
-    alt: "Sauna finlandés de calor seco renovado con iluminación cálida",
-    caption: "Sauna finlandés renovado con iluminación cálida",
-    tag: "Sauna",
-    width: 900,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/chorrofrio.webp",
-    alt: "Chorros de contraste térmico revitalizante",
-    caption: "Chorros de contraste térmico para reactivar el cuerpo",
-    tag: "Chorros de Contraste",
-    width: 1200,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/chorrocaliente2.webp",
-    alt: "Chorros de agua relajante para alivio muscular",
-    caption: "Chorros térmicos para relajación muscular",
-    tag: "Chorros Térmicos",
-    width: 1200,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/turco.webp",
-    alt: "Turco de vapor húmedo para bienestar y desintoxicación",
-    caption: "Turco de vapor húmedo para renovar energía",
-    tag: "Turco",
-    width: 900,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/bdc.webp",
-    alt: "Baños de cajón tradicionales terapéuticos",
-    caption: "Baños de cajón y bienestar tradicional",
-    tag: "Baños de Cajón",
-    width: 1200,
-    height: 900,
-  },
-  {
-    image: "/assets/images/habitaciones.webp",
-    alt: "Habitaciones cómodas para descanso o estadía",
-    caption: "Habitaciones privadas y confortables",
-    tag: "Hospedaje",
-    width: 900,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/habitaciones2.webp",
-    alt: "Opciones adicionales de hospedaje para huéspedes",
-    caption: "Espacios tranquilos para tu estadía",
-    tag: "Habitaciones",
-    width: 900,
-    height: 1600,
-  },
-  {
-    image: "/assets/images/restaurante.webp",
-    alt: "Restaurante de Rey de Francia con menú variado",
-    caption: "Restaurante con menú y platos variados",
-    tag: "Restaurante",
-    width: 1024,
-    height: 1536,
-  },
-  {
-    image: "/assets/images/fachada.webp",
-    alt: "Fachada principal y acceso en Chillogallo Quito",
-    caption: "Fachada principal y fácil acceso",
-    tag: "Instalaciones",
-    width: 1200,
-    height: 1600,
-  },
-];
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
+const instalaciones = t.instalaciones.slides;
 ---
 
 <section class="carrusel-section" id="instalaciones">
   <div class="container">
     <div class="galley-header">
-      <span class="section-kicker">Instalaciones renovadas</span>
-      <h2>Conoce nuestros espacios</h2>
-      <p class="subtitle">Piscina temperada, nuevo sauna, hidromasaje, chorros térmicos y habitaciones — desliza y descubre todo lo que te espera en tu visita.</p>
+      <span class="section-kicker">{t.instalaciones.kicker}</span>
+      <h2>{t.instalaciones.title}</h2>
+      <p class="subtitle">{t.instalaciones.subtitle}</p>
     </div>
     
-    <div class="carrusel-wrapper" aria-roledescription="carousel" aria-label="Galería de instalaciones de Manantial Rey de Francia">
+    <div class="carrusel-wrapper" aria-roledescription="carousel" aria-label={t.instalaciones.carouselAria}>
       <div class="carrusel">
         {
           instalaciones.map((slide, index) => (
@@ -125,7 +26,7 @@ const instalaciones: InstalacionSlide[] = [
               class:list={["slide", { active: index === 0 }]}
               role="group"
               aria-roledescription="slide"
-              aria-label={`Instalación ${index + 1} de ${instalaciones.length}: ${slide.caption}`}
+              aria-label={`${t.instalaciones.slideLabelPrefix} ${index + 1} ${t.instalaciones.ofLabel} ${instalaciones.length}: ${slide.caption}`}
             >
               <img
                 src={slide.image}
@@ -144,21 +45,21 @@ const instalaciones: InstalacionSlide[] = [
         }
       </div>
       
-      <button class="carrusel-btn prev" aria-label="Ver imagen anterior">
+      <button class="carrusel-btn prev" aria-label={t.instalaciones.prevAria}>
         <i class="bi bi-chevron-left" aria-hidden="true"></i>
       </button>
-      <button class="carrusel-btn next" aria-label="Ver imagen siguiente">
+      <button class="carrusel-btn next" aria-label={t.instalaciones.nextAria}>
         <i class="bi bi-chevron-right" aria-hidden="true"></i>
       </button>
       
-      <div class="carrusel-dots" role="tablist" aria-label="Controles del carrusel">
+      <div class="carrusel-dots" role="tablist" aria-label={t.instalaciones.dotsAria}>
         {
           instalaciones.map((slide, index) => (
             <button
               class:list={["dot", { active: index === 0 }]}
               role="tab"
               aria-selected={index === 0 ? "true" : "false"}
-              aria-label={`Ir a la foto ${index + 1}: ${slide.tag}`}
+              aria-label={`${t.instalaciones.goToPhotoPrefix} ${index + 1}: ${slide.tag}`}
               data-index={index}
             ></button>
           ))
@@ -176,8 +77,8 @@ const instalaciones: InstalacionSlide[] = [
   .carrusel-section {
     padding: var(--spacing-2xl) var(--spacing-lg);
     background:
-      radial-gradient(700px 360px at 90% 10%, rgba(86, 177, 227, 0.12), transparent),
-      radial-gradient(600px 320px at 10% 90%, rgba(207, 169, 75, 0.08), transparent),
+      radial-gradient(700px 360px at 90% 10%, rgba(86, 177, 227, 0.16), transparent),
+      radial-gradient(600px 320px at 10% 90%, rgba(207, 169, 75, 0.14), transparent),
       var(--color-white);
   }
 
@@ -320,16 +221,16 @@ const instalaciones: InstalacionSlide[] = [
     top: 50%;
     transform: translateY(-50%);
     z-index: 3;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(8px);
-    color: var(--color-primary);
-    border: none;
+    color: var(--color-royal);
+    border: 2px solid rgba(207, 169, 75, 0.3);
     border-radius: 50%;
     width: 48px;
     height: 48px;
     font-size: 1.25rem;
     cursor: pointer;
-    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -501,6 +402,7 @@ const instalaciones: InstalacionSlide[] = [
 
   let currentIndex = 0;
   let autoPlay: ReturnType<typeof setInterval> | null = null;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function updateCarrusel() {
     if (!carrusel) return;
@@ -508,7 +410,9 @@ const instalaciones: InstalacionSlide[] = [
     carrusel.style.transform = `translateX(${offset}%)`;
 
     slides.forEach((slide, index) => {
-      slide.classList.toggle('active', index === currentIndex);
+      const isActive = index === currentIndex;
+      slide.classList.toggle('active', isActive);
+      slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
     });
 
     dots.forEach((dot, index) => {
@@ -536,6 +440,7 @@ const instalaciones: InstalacionSlide[] = [
 
   function startAutoPlay() {
     stopAutoPlay();
+    if (prefersReducedMotion) return;
     autoPlay = setInterval(nextSlide, 5500);
   }
 

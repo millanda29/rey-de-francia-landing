@@ -1,5 +1,18 @@
 ---
 import Icono from "./Icono.astro";
+import { SITE, buildWhatsAppUrl } from "../data/site";
+import { getTranslations, getLocalizedPath, type Locale } from "../i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = getTranslations(locale);
+const f = t.footer;
+const homePath = getLocalizedPath(locale);
+const isHome = Astro.url.pathname === homePath || Astro.url.pathname === `${homePath}index.html`;
+const anchorPrefix = isHome ? "" : homePath;
 ---
 
 <footer class="footer">
@@ -7,66 +20,63 @@ import Icono from "./Icono.astro";
     <div class="footer-content">
       <div class="footer-section footer-brand">
         <div class="footer-logo">
-          <img src="/assets/favicon.webp" alt="Logo Rey de Francia - Piscina y Hostal en Quito" width="52" height="52" loading="lazy" />
+          <img src="/assets/favicon.webp" alt={f.logoAlt} width="52" height="52" loading="lazy" />
           <div>
-            <h4>Rey de Francia</h4>
-            <span class="footer-tagline">Piscinas - Hostal</span>
+            <h4>{f.brand}</h4>
+            <span class="footer-tagline">{f.tagline}</span>
           </div>
         </div>
-        <p>
-          Centro de piscina temperada y hostal familiar en el sur de Quito. Creamos experiencias de descanso con
-          atención cálida, espacios seguros y servicios diseñados para renovar cuerpo y mente.
-        </p>
+        <p>{f.description}</p>
 
-        <div class="social-links" aria-label="Redes sociales">
-          <a href="https://www.facebook.com/hostalreydefrancia" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <div class="social-links" aria-label={f.socialAria}>
+          <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <Icono name="facebook" size="20" />
           </a>
-          <a href="https://www.instagram.com/manantialreydefrancia" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
             <Icono name="instagram" size="20" />
           </a>
-          <a href="https://www.tiktok.com/@manantialreydefra" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+          <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
             <Icono name="tiktok" size="20" />
           </a>
-          <a href={`https://wa.me/593992577409?text=${encodeURIComponent("¡Hola! Me comunico desde su página web. Deseo consultar información sobre sus servicios de piscina temperada y hostal en Manantial Rey de Francia. ¡Muchas gracias!")}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <a href={buildWhatsAppUrl(f.waMessage)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
             <Icono name="whatsapp" size="20" />
           </a>
-          <a href="https://maps.app.goo.gl/z8J8EPYUiVJvBUS26" target="_blank" rel="noopener noreferrer" aria-label="Maps" title="Maps">
+          <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Maps" title="Maps">
             <Icono name="ubicacion" size="20" />
           </a>
         </div>
       </div>
 
       <div class="footer-section">
-        <h4>Navegación</h4>
+        <h4>{f.navTitle}</h4>
         <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#instalaciones">Instalaciones</a></li>
-          <li><a href="#restaurante">Restaurante</a></li>
-          <li><a href="#combos">Combos</a></li>
-          <li><a href="#tarifas">Tarifas</a></li>
-          <li><a href="#ubicacion">Ubicación</a></li>
-          <li><a href="#horarios">Horarios</a></li>
-          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href={`${anchorPrefix}#servicios`}>{f.navLinks.servicios}</a></li>
+          <li><a href={`${anchorPrefix}#instalaciones`}>{f.navLinks.instalaciones}</a></li>
+          <li><a href={`${anchorPrefix}#restaurante`}>{f.navLinks.restaurante}</a></li>
+          <li><a href={`${anchorPrefix}#combos`}>{f.navLinks.combos}</a></li>
+          <li><a href={`${anchorPrefix}#tarifas`}>{f.navLinks.tarifas}</a></li>
+          <li><a href={`${anchorPrefix}#ubicacion`}>{f.navLinks.ubicacion}</a></li>
+          <li><a href={`${anchorPrefix}#horarios`}>{f.navLinks.horarios}</a></li>
+          <li><a href={`${anchorPrefix}#faq`}>{f.navLinks.faq}</a></li>
         </ul>
       </div>
 
       <div class="footer-section">
-        <h4>Información útil</h4>
+        <h4>{f.infoTitle}</h4>
         <ul>
-          <li><a href="#horarios">Ver horarios de atención</a></li>
-          <li><a href="#ubicacion">Ver ubicación y mapa</a></li>
-          <li><a href="#reservas">Reservar por WhatsApp o formulario</a></li>
+          <li><a href={`${anchorPrefix}#horarios`}>{f.infoLinks.horarios}</a></li>
+          <li><a href={`${anchorPrefix}#ubicacion`}>{f.infoLinks.ubicacion}</a></li>
+          <li><a href={`${anchorPrefix}#reservas`}>{f.infoLinks.reservas}</a></li>
         </ul>
       </div>
 
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; {new Date().getFullYear()} Rey de Francia - Piscina y Hostal. Bienestar, hospitalidad y calidad en cada visita.</p>
+      <p>&copy; {new Date().getFullYear()} {f.copyrightSuffix}</p>
       <div class="footer-links">
-        <a href="#faq">Preguntas frecuentes</a>
-        <a href="#reservas">Reservas</a>
+        <a href={`${anchorPrefix}#faq`}>{f.bottomFaq}</a>
+        <a href={`${anchorPrefix}#reservas`}>{f.bottomReservas}</a>
       </div>
     </div>
   </div>
